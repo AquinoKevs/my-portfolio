@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Jian Nuel S. Claveria | Portfolio</title>
+    <title>Aquino Kevin | Portfolio</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -12,16 +12,16 @@
                 extend: {
                     colors: {
                         primary: {
-                            50: '#e6e6f5',
-                            100: '#b3b3e0',
-                            200: '#8080cc',
-                            300: '#4d4db8',
-                            400: '#2626a3',
-                            500: '#05056a',
-                            600: '#040460',
-                            700: '#030356',
-                            800: '#02024c',
-                            900: '#010142',
+                            50: '#ecfdf3',
+                            100: '#d1fae5',
+                            200: '#bbf7d0',
+                            300: '#86efac',
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#052e16',
                         }
                     }
                 }
@@ -39,7 +39,7 @@
         }
 
         .gradient-text {
-            background: linear-gradient(135deg, #05056a 0%, #020242 100%);
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -51,7 +51,43 @@
 
         .card-hover:hover {
             transform: translateY(-4px);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.7), 0 10px 10px -5px rgba(0, 0, 0, 0.6);
+        }
+
+        body {
+            background-color: #000000;
+            color: #22c55e;
+        }
+
+        .bg-gray-300,
+        .bg-gray-200,
+        .bg-gray-100,
+        .bg-gray-50,
+        .bg-white,
+        .bg-blue-50 {
+            background-color: #020617 !important;
+        }
+
+        .bg-blue-600 {
+            background-color: #000000 !important;
+        }
+
+        .text-gray-900,
+        .text-gray-700,
+        .text-gray-600,
+        .text-gray-500,
+        .text-blue-600,
+        .text-blue-100 {
+            color: #4ade80 !important;
+        }
+
+        .text-white {
+            color: #bbf7d0 !important;
+        }
+
+        .border-gray-300,
+        .border-gray-200 {
+            border-color: #16a34a !important;
         }
 
         ::-webkit-scrollbar {
@@ -63,20 +99,51 @@
         }
 
         ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
+            background: #22c55e;
             border-radius: 10px;
+        }
+
+        .binary-overlay {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .binary-overlay::before {
+            content: '01001001 00100000 01101100 01101111 01110110 01100101 00100000 01100011 01101111 01100100 01101001 01101110 01100111 00100000 00110000 00100000 01100001 01101110 01100100 00100000 00110001 00001010 00110000 00110001 00110000 00110001 00110001 00110000 00110001 00110000 00110000 00110001 00110001 00110000 00110001 00110001 00110000 00110001 00110001 00110000 00110001 00110000 00110001 00110000 00110001 00110001 00110000 00110001 00110001 00110000 00110001 00110000 00110000 00110001 00110000 00110001';
+            position: fixed;
+            inset: 0;
+            color: #16a34a;
+            opacity: 0.06;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            pointer-events: none;
+            z-index: 0;
+            transform: translateY(-100%);
+            animation: binary-rain 25s linear infinite;
+        }
+
+        @keyframes binary-rain {
+            0% {
+                transform: translateY(-100%);
+            }
+
+            100% {
+                transform: translateY(100%);
+            }
         }
     </style>
 </head>
 
-<body class="bg-gray-300 antialiased" x-data="{ section: 'home', mobileMenuOpen: false }">
+<body class="bg-gray-300 antialiased binary-overlay" x-data="{ section: 'home', mobileMenuOpen: false }">
 
     <!-- Navigation -->
     <nav class="fixed w-full bg-blue-600 text-white shadow-md z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
                 <div class="flex-shrink-0">
-                    <h1 class="text-xl font-bold text-white">Jian Claveria</h1>
+                    <h1 class="text-xl font-bold text-white">Aquino Kevin</h1>
                 </div>
 
                 <!-- Desktop Navigation -->
@@ -99,7 +166,7 @@
                 </div>
 
                 <div class="hidden md:block">
-                    <a href="files/Jian_Nuel_Claveria_Resume.pdf" target="_blank"
+                    <a href="files/Resume.pdf" target="_blank"
                         class="bg-primary-500 text-white px-6 py-2 rounded-lg hover:bg-primary-600 transition-colors">Resume</a>
                 </div>
 
@@ -126,7 +193,7 @@
                     class="block w-full text-left py-2 text-gray-600 hover:text-primary-500">Education</button>
                 <button @click="section = 'contact'; mobileMenuOpen = false"
                     class="block w-full text-left py-2 text-gray-600 hover:text-primary-500">Contact</button>
-                <a href="files/Jian_Nuel_Claveria_Resume.pdf" target="_blank"
+                <a href="files/Resume.pdf" target="_blank"
                     class="block bg-white text-blue-600 px-6 py-2 rounded-lg text-center font-medium hover:bg-blue-50 transition-colors">Resume</a>
             </div>
         </div>
@@ -140,7 +207,7 @@
             <div class="w-full md:w-1/2 flex items-center px-4 sm:px-6 lg:px-16">
                 <div class="max-w-2xl">
                     <p class="text-xl md:text-2xl text-primary-500 font-semibold mb-4">Hello, I'm</p>
-                    <h1 class="text-5xl md:text-6xl font-bold text-gray-900 mb-4">Jian Nuel S. Claveria</h1>
+                    <h1 class="text-5xl md:text-6xl font-bold text-gray-900 mb-4">Aquino Kevin</h1>
                     <p class="text-2xl text-gray-600 mb-6">Student</p>
                     <p class="text-lg text-gray-600 mb-8 leading-relaxed">
                         A student passionate about technology, web development, and learning how systems work behind the scenes.
@@ -156,7 +223,7 @@
                 </div>
             </div>
             <div class="hidden md:block md:w-1/2 h-full relative overflow-hidden">
-                <img src="images/photo.png" alt="Jian Nuel S. Claveria" class="absolute inset-0 w-full h-full object-cover">
+                <img src="images/photo.png" alt="Aquino Kevin" class="absolute inset-0 w-full h-full object-cover">
             </div>
         </section>
 
@@ -166,13 +233,13 @@
                 <h2 class="text-4xl font-bold text-gray-900 mb-8">About Me</h2>
                 <div class="space-y-6 text-lg text-gray-700 leading-relaxed">
                     <p>
-                        I'm a student passionate about <span class="font-semibold text-primary-500">technology, web development, and learning how systems work behind the scenes</span>.
+                        I'm a student with a strong interest in <span class="font-semibold text-primary-500">technology, web development, and understanding how systems work behind the scenes</span>.
                     </p>
                     <p>
-                        I'm currently exploring different areas of IT—such as web development, tech support, and system management—as I continue to build my skills and work on personal and academic projects.
+                        Right now, I'm exploring different areas of IT—like web development, tech support, and system administration—while building my skills through personal and academic projects.
                     </p>
                     <p>
-                        I enjoy creating simple, user-friendly applications and improving my knowledge of both frontend and backend development. My goal is to keep growing, experimenting, and eventually contribute to real-world projects that make a meaningful impact.
+                        I enjoy creating simple, user-focused applications and continually improving my frontend and backend skills. My goal is to keep learning, experimenting, and eventually contribute to real-world projects that make a meaningful impact.
                     </p>
                 </div>
 
@@ -205,26 +272,13 @@
                     <div class="bg-gray-100 rounded-xl shadow-sm border border-gray-300 p-8 card-hover">
                         <div class="flex justify-between items-start mb-4">
                             <div>
-                                <h3 class="text-2xl font-bold text-gray-900 mb-2">UDD Eventure</h3>
-                                <p class="text-primary-500 text-sm font-medium">Event Management Platform</p>
+                                <h3 class="text-2xl font-bold text-gray-900 mb-2">A Learning Management System</h3>
+                                <p class="text-primary-500 text-sm font-medium">Enhanced Education</p>
                             </div>
-                            <span
-                                class="bg-green-100 text-green-800 text-xs font-semibold px-3 py-1 rounded-full">Active</span>
                         </div>
                         <p class="text-gray-600 mb-6">
-                            An event management platform for organizing and managing university events.
+                            A learning management system focused on enhancing education and supporting both students and educators.
                         </p>
-                        <div class="flex flex-wrap gap-3">
-                            <a href="https://udd-eventure.up.railway.app/events" target="_blank"
-                                class="inline-flex items-center px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors text-sm">
-                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9">
-                                    </path>
-                                </svg>
-                                Web
-                            </a>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -260,7 +314,7 @@
                 </p>
 
                 <div class="grid md:grid-cols-2 gap-6">
-                    <a href="tel:09667167316"
+                    <a href="tel:09289342834"
                         class="bg-gray-100 rounded-xl shadow-sm border border-gray-300 p-8 hover:border-primary-500 transition-colors">
                         <div class="flex items-center space-x-4">
                             <div class="bg-primary-50 text-primary-500 p-4 rounded-lg">
@@ -272,12 +326,12 @@
                             </div>
                             <div>
                                 <h3 class="font-semibold text-gray-900">Mobile</h3>
-                                <p class="text-gray-600">09667167316</p>
+                                <p class="text-gray-600">09289342834</p>
                             </div>
                         </div>
                     </a>
 
-                    <a href="mailto:madcute001gmail.com"
+                    <a href="mailto:aquinokevin688@gmail.com"
                         class="bg-gray-100 rounded-xl shadow-sm border border-gray-300 p-8 hover:border-primary-500 transition-colors">
                         <div class="flex items-center space-x-4">
                             <div class="bg-primary-50 text-primary-500 p-4 rounded-lg">
@@ -289,12 +343,12 @@
                             </div>
                             <div>
                                 <h3 class="font-semibold text-gray-900">Email</h3>
-                                <p class="text-gray-600 text-sm">madcute001gmail.com</p>
+                                <p class="text-gray-600 text-sm">aquinokevin688@gmail.com</p>
                             </div>
                         </div>
                     </a>
 
-                    <a href="https://github.com/claveriajs" target="_blank"
+                    <a href="https://github.com/AquinoKevs" target="_blank"
                         class="bg-gray-100 rounded-xl shadow-sm border border-gray-300 p-8 hover:border-primary-500 transition-colors">
                         <div class="flex items-center space-x-4">
                             <div class="bg-primary-50 text-primary-500 p-4 rounded-lg">
@@ -305,7 +359,7 @@
                             </div>
                             <div>
                                 <h3 class="font-semibold text-gray-900">GitHub</h3>
-                                <p class="text-gray-600">claveriajs</p>
+                                <p class="text-gray-600">AquinoKevs</p>
                             </div>
                         </div>
                     </a>
