@@ -4,372 +4,520 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Aquino Kevin | Portfolio</title>
+    <title>Aquino Kevin | Full Stack Portfolio</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        primary: {
-                            50: '#ecfdf3',
-                            100: '#d1fae5',
-                            200: '#bbf7d0',
-                            300: '#86efac',
-                            400: '#4ade80',
-                            500: '#22c55e',
-                            600: '#16a34a',
-                            700: '#15803d',
-                            800: '#166534',
-                            900: '#052e16',
-                        }
+                        brand: {
+                            50: '#eefbf4',
+                            100: '#d8f5e3',
+                            200: '#b4e9ca',
+                            300: '#7dd7a3',
+                            400: '#43bb79',
+                            500: '#209b5d',
+                            600: '#167b4a',
+                            700: '#145f3c',
+                            800: '#144b32',
+                            900: '#123e2b'
+                        },
+                        ink: '#0f172a'
                     }
                 }
             }
-        }
+        };
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <style>
-        * {
-            font-family: 'Inter', sans-serif;
-        }
-
-        .gradient-text {
-            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .card-hover {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .card-hover:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.7), 0 10px 10px -5px rgba(0, 0, 0, 0.6);
-        }
-
+        :root { color-scheme: light; }
+        * { font-family: 'Public Sans', sans-serif; }
+        h1, h2, h3, .display-font { font-family: 'Outfit', sans-serif; }
         body {
-            background-color: #000000;
-            color: #22c55e;
+            background:
+                radial-gradient(circle at top left, rgba(32, 155, 93, 0.10), transparent 28%),
+                radial-gradient(circle at bottom right, rgba(20, 75, 50, 0.09), transparent 24%),
+                linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+            color: #0f172a;
         }
-
-        .bg-gray-300,
-        .bg-gray-200,
-        .bg-gray-100,
-        .bg-gray-50,
-        .bg-white,
-        .bg-blue-50 {
-            background-color: #020617 !important;
-        }
-
-        .bg-blue-600 {
-            background-color: #000000 !important;
-        }
-
-        .text-gray-900,
-        .text-gray-700,
-        .text-gray-600,
-        .text-gray-500,
-        .text-blue-600,
-        .text-blue-100 {
-            color: #4ade80 !important;
-        }
-
-        .text-white {
-            color: #bbf7d0 !important;
-        }
-
-        .border-gray-300,
-        .border-gray-200 {
-            border-color: #16a34a !important;
-        }
-
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: transparent;
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: #22c55e;
-            border-radius: 10px;
-        }
-
-        .binary-overlay {
-            position: relative;
-            overflow: hidden;
-        }
-
-        .binary-overlay::before {
-            content: '01001001 00100000 01101100 01101111 01110110 01100101 00100000 01100011 01101111 01100100 01101001 01101110 01100111 00100000 00110000 00100000 01100001 01101110 01100100 00100000 00110001 00001010 00110000 00110001 00110000 00110001 00110001 00110000 00110001 00110000 00110000 00110001 00110001 00110000 00110001 00110001 00110000 00110001 00110001 00110000 00110001 00110000 00110001 00110000 00110001 00110001 00110000 00110001 00110001 00110000 00110001 00110000 00110000 00110001 00110000 00110001';
+        .app-shell { position: relative; }
+        .app-shell::before {
+            content: '';
             position: fixed;
             inset: 0;
-            color: #16a34a;
-            opacity: 0.06;
-            font-family: 'Courier New', monospace;
-            font-size: 14px;
-            line-height: 1.4;
-            white-space: pre-wrap;
             pointer-events: none;
-            z-index: 0;
-            transform: translateY(-100%);
-            animation: binary-rain 25s linear infinite;
+            background-image:
+                linear-gradient(rgba(15, 23, 42, 0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(15, 23, 42, 0.025) 1px, transparent 1px);
+            background-size: 36px 36px;
+            mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.35), transparent 85%);
         }
-
-        @keyframes binary-rain {
-            0% {
-                transform: translateY(-100%);
-            }
-
-            100% {
-                transform: translateY(100%);
-            }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.88);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.20);
+            backdrop-filter: blur(18px);
+        }
+        .hero-panel, .content-card, .timeline-card, .contact-card {
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            box-shadow: 0 22px 50px rgba(15, 23, 42, 0.08);
+        }
+        .hero-panel { position: relative; overflow: hidden; }
+        .hero-panel::after {
+            content: '';
+            position: absolute;
+            inset: auto -60px -90px auto;
+            width: 220px;
+            height: 220px;
+            border-radius: 999px;
+            background: radial-gradient(circle, rgba(32, 155, 93, 0.16), transparent 68%);
+        }
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            color: #167b4a;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+        .section-label::before {
+            content: '';
+            width: 2.6rem;
+            height: 1px;
+            background: rgba(32, 155, 93, 0.45);
+        }
+        .nav-link {
+            position: relative;
+            color: #475569;
+            font-weight: 600;
+            transition: color 0.25s ease;
+        }
+        .nav-link:hover, .nav-link.is-active { color: #0f172a; }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -0.5rem;
+            width: 100%;
+            height: 2px;
+            border-radius: 999px;
+            background: #209b5d;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.25s ease;
+        }
+        .nav-link:hover::after, .nav-link.is-active::after { transform: scaleX(1); }
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.72rem 1rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(148, 163, 184, 0.28);
+            color: #334155;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+        .metric-card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(248, 250, 252, 0.90));
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            box-shadow: 0 18px 35px rgba(15, 23, 42, 0.05);
+        }
+        .primary-btn, .secondary-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            padding: 0.95rem 1.35rem;
+            border-radius: 999px;
+            font-weight: 700;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+        }
+        .primary-btn {
+            background: #0f172a;
+            color: #ffffff;
+            box-shadow: 0 14px 28px rgba(15, 23, 42, 0.16);
+        }
+        .primary-btn:hover { transform: translateY(-2px); box-shadow: 0 20px 35px rgba(15, 23, 42, 0.18); }
+        .secondary-btn {
+            border: 1px solid rgba(148, 163, 184, 0.34);
+            color: #0f172a;
+            background: rgba(255, 255, 255, 0.78);
+        }
+        .secondary-btn:hover {
+            transform: translateY(-2px);
+            border-color: rgba(32, 155, 93, 0.42);
+            background: rgba(255, 255, 255, 0.96);
+        }
+        .project-card { transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+        .project-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(32, 155, 93, 0.28);
+            box-shadow: 0 28px 44px rgba(15, 23, 42, 0.10);
+        }
+        .timeline-dot {
+            width: 0.8rem;
+            height: 0.8rem;
+            border-radius: 999px;
+            background: #209b5d;
+            box-shadow: 0 0 0 8px rgba(32, 155, 93, 0.10);
+        }
+        .soft-divider {
+            height: 1px;
+            background: linear-gradient(90deg, rgba(148, 163, 184, 0), rgba(148, 163, 184, 0.45), rgba(148, 163, 184, 0));
+        }
+        .portrait-wrap { background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%); }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-thumb { background: rgba(32, 155, 93, 0.58); border-radius: 999px; }
+        @media (max-width: 767px) {
+            .nav-link::after { display: none; }
         }
     </style>
 </head>
 
-<body class="bg-gray-300 antialiased binary-overlay" x-data="{ section: 'home', mobileMenuOpen: false }">
-
-    <!-- Navigation -->
-    <nav class="fixed w-full bg-blue-600 text-white shadow-md z-50">
+<body class="app-shell antialiased" x-data="{ section: 'home', mobileMenuOpen: false }">
+    <nav class="glass-nav fixed inset-x-0 top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
-                <div class="flex-shrink-0">
-                    <h1 class="text-xl font-bold text-white">Aquino Kevin</h1>
+            <div class="flex items-center justify-between py-4">
+                <div>
+                    <p class="display-font text-xl font-bold text-ink">Aquino Kevin</p>
+                    <p class="text-sm text-slate-500">Full Stack Developer Portfolio</p>
                 </div>
-
-                <!-- Desktop Navigation -->
-                <div class="hidden md:flex space-x-8">
-                    <button @click="section = 'home'"
-                        :class="section === 'home' ? 'text-white font-semibold' : 'text-blue-100 hover:text-white'"
-                        class="transition-colors">Home</button>
-                    <button @click="section = 'about'"
-                        :class="section === 'about' ? 'text-white font-semibold' : 'text-blue-100 hover:text-white'"
-                        class="transition-colors">About</button>
-                    <button @click="section = 'projects'"
-                        :class="section === 'projects' ? 'text-white font-semibold' : 'text-blue-100 hover:text-white'"
-                        class="transition-colors">Projects</button>
-                    <button @click="section = 'education'"
-                        :class="section === 'education' ? 'text-white font-semibold' : 'text-blue-100 hover:text-white'"
-                        class="transition-colors">Education</button>
-                    <button @click="section = 'contact'"
-                        :class="section === 'contact' ? 'text-white font-semibold' : 'text-blue-100 hover:text-white'"
-                        class="transition-colors">Contact</button>
+                <div class="hidden lg:flex items-center gap-8">
+                    <button @click="section = 'home'" :class="section === 'home' ? 'nav-link is-active' : 'nav-link'">Home</button>
+                    <button @click="section = 'about'" :class="section === 'about' ? 'nav-link is-active' : 'nav-link'">About</button>
+                    <button @click="section = 'skills'" :class="section === 'skills' ? 'nav-link is-active' : 'nav-link'">Skills</button>
+                    <button @click="section = 'projects'" :class="section === 'projects' ? 'nav-link is-active' : 'nav-link'">Projects</button>
+                    <button @click="section = 'education'" :class="section === 'education' ? 'nav-link is-active' : 'nav-link'">Education</button>
+                    <button @click="section = 'contact'" :class="section === 'contact' ? 'nav-link is-active' : 'nav-link'">Contact</button>
                 </div>
-
-                <div class="hidden md:block">
-                    <a href="files/Resume.pdf" target="_blank"
-                        class="bg-primary-500 text-white px-6 py-2 rounded-lg hover:bg-primary-600 transition-colors">Resume</a>
+                <div class="hidden lg:flex items-center gap-3">
+                    <a href="files/Resume.pdf" target="_blank" class="secondary-btn">Preview My CV</a>
                 </div>
-
-                <!-- Mobile menu button -->
-                <button @click="mobileMenuOpen = !mobileMenuOpen" class="md:hidden text-gray-600">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M4 6h16M4 12h16M4 18h16"></path>
+                <button @click="mobileMenuOpen = !mobileMenuOpen" class="lg:hidden rounded-full border border-slate-200 bg-white p-3 text-slate-700" aria-label="Toggle menu">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                     </svg>
                 </button>
             </div>
         </div>
-
-        <!-- Mobile Navigation -->
-        <div x-show="mobileMenuOpen" x-transition class="md:hidden bg-white border-t">
+        <div x-show="mobileMenuOpen" x-transition class="lg:hidden border-t border-slate-200 bg-white/95 backdrop-blur">
             <div class="px-4 py-4 space-y-3">
-                <button @click="section = 'home'; mobileMenuOpen = false"
-                    class="block w-full text-left py-2 text-gray-600 hover:text-primary-500">Home</button>
-                <button @click="section = 'about'; mobileMenuOpen = false"
-                    class="block w-full text-left py-2 text-gray-600 hover:text-primary-500">About</button>
-                <button @click="section = 'projects'; mobileMenuOpen = false"
-                    class="block w-full text-left py-2 text-gray-600 hover:text-primary-500">Projects</button>
-                <button @click="section = 'education'; mobileMenuOpen = false"
-                    class="block w-full text-left py-2 text-gray-600 hover:text-primary-500">Education</button>
-                <button @click="section = 'contact'; mobileMenuOpen = false"
-                    class="block w-full text-left py-2 text-gray-600 hover:text-primary-500">Contact</button>
-                <a href="files/Resume.pdf" target="_blank"
-                    class="block bg-white text-blue-600 px-6 py-2 rounded-lg text-center font-medium hover:bg-blue-50 transition-colors">Resume</a>
+                <button @click="section = 'home'; mobileMenuOpen = false" class="block w-full rounded-2xl bg-slate-50 px-4 py-3 text-left font-semibold text-slate-700">Home</button>
+                <button @click="section = 'about'; mobileMenuOpen = false" class="block w-full rounded-2xl bg-slate-50 px-4 py-3 text-left font-semibold text-slate-700">About</button>
+                <button @click="section = 'skills'; mobileMenuOpen = false" class="block w-full rounded-2xl bg-slate-50 px-4 py-3 text-left font-semibold text-slate-700">Skills</button>
+                <button @click="section = 'projects'; mobileMenuOpen = false" class="block w-full rounded-2xl bg-slate-50 px-4 py-3 text-left font-semibold text-slate-700">Projects</button>
+                <button @click="section = 'education'; mobileMenuOpen = false" class="block w-full rounded-2xl bg-slate-50 px-4 py-3 text-left font-semibold text-slate-700">Education</button>
+                <button @click="section = 'contact'; mobileMenuOpen = false" class="block w-full rounded-2xl bg-slate-50 px-4 py-3 text-left font-semibold text-slate-700">Contact</button>
+                <div class="grid gap-3 pt-2">
+                    <a href="files/Resume.pdf" target="_blank" class="secondary-btn w-full">My CV</a>
+                </div>
             </div>
         </div>
     </nav>
 
-    <!-- Main Content -->
-    <main class="pt-16">
-
-        <!-- Home Section -->
-        <section x-show="section === 'home'" x-transition class="h-screen flex bg-gray-200">
-            <div class="w-full md:w-1/2 flex items-center px-4 sm:px-6 lg:px-16">
-                <div class="max-w-2xl">
-                    <p class="text-xl md:text-2xl text-primary-500 font-semibold mb-4">Hello, I'm</p>
-                    <h1 class="text-5xl md:text-6xl font-bold text-gray-900 mb-4">Aquino Kevin</h1>
-                    <p class="text-2xl text-gray-600 mb-6">Student</p>
-                    <p class="text-lg text-gray-600 mb-8 leading-relaxed">
-                        A student passionate about technology, web development, and learning how systems work behind the scenes.
-                    </p>
-                    <div class="flex flex-wrap gap-4">
-                        <button @click="section = 'projects'"
-                            class="bg-primary-500 text-white px-8 py-3 rounded-lg hover:bg-primary-600 transition-colors">View
-                            Projects</button>
-                        <button @click="section = 'contact'"
-                            class="border border-gray-300 text-gray-700 px-8 py-3 rounded-lg hover:border-primary-500 hover:text-primary-500 transition-colors">Contact
-                            Me</button>
-                    </div>
-                </div>
-            </div>
-            <div class="hidden md:block md:w-1/2 h-full relative overflow-hidden">
-                <img src="images/photo.png" alt="Aquino Kevin" class="absolute inset-0 w-full h-full object-cover">
-            </div>
-        </section>
-
-        <!-- About Section -->
-        <section x-show="section === 'about'" x-transition class="min-h-screen flex items-center bg-gray-200 py-12">
-            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-                <h2 class="text-4xl font-bold text-gray-900 mb-8">About Me</h2>
-                <div class="space-y-6 text-lg text-gray-700 leading-relaxed">
-                    <p>
-                        I'm a student with a strong interest in <span class="font-semibold text-primary-500">technology, web development, and understanding how systems work behind the scenes</span>.
-                    </p>
-                    <p>
-                        Right now, I'm exploring different areas of IT—like web development, tech support, and system administration—while building my skills through personal and academic projects.
-                    </p>
-                    <p>
-                        I enjoy creating simple, user-focused applications and continually improving my frontend and backend skills. My goal is to keep learning, experimenting, and eventually contribute to real-world projects that make a meaningful impact.
-                    </p>
-                </div>
-
-                <div class="grid md:grid-cols-3 gap-6 mt-12">
-                    <div class="bg-gray-100 p-6 rounded-xl shadow-sm border border-gray-300 hover:shadow-md transition-shadow">
-                        <div class="text-3xl mb-3">💻</div>
-                        <h3 class="font-semibold text-gray-900 mb-2">Development</h3>
-                        <p class="text-gray-600 text-sm">Learning full-stack web and mobile development using modern tools and frameworks</p>
-                    </div>
-                    <div class="bg-gray-100 p-6 rounded-xl shadow-sm border border-gray-300 hover:shadow-md transition-shadow">
-                        <div class="text-3xl mb-3">📚</div>
-                        <h3 class="font-semibold text-gray-900 mb-2">Education</h3>
-                        <p class="text-gray-600 text-sm">Continuously studying and improving my IT skills through projects, research, and hands-on practice</p>
-                    </div>
-                    <div class="bg-gray-100 p-6 rounded-xl shadow-sm border border-gray-300 hover:shadow-md transition-shadow">
-                        <div class="text-3xl mb-3">🛠️</div>
-                        <h3 class="font-semibold text-gray-900 mb-2">Tech Support</h3>
-                        <p class="text-gray-600 text-sm">Gaining experience in troubleshooting, basic system maintenance, and helping others with technical issues</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Projects Section -->
-        <section x-show="section === 'projects'" x-transition class="min-h-screen py-20 bg-gray-200">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <h2 class="text-4xl font-bold text-gray-900 mb-12">Projects</h2>
-
-                <div class="space-y-8">
-                    <div class="bg-gray-100 rounded-xl shadow-sm border border-gray-300 p-8 card-hover">
-                        <div class="flex justify-between items-start mb-4">
-                            <div>
-                                <h3 class="text-2xl font-bold text-gray-900 mb-2">A Learning Management System</h3>
-                                <p class="text-primary-500 text-sm font-medium">Enhanced Education</p>
+    <main class="pt-28 pb-14">
+        <section x-show="section === 'home'" x-transition.opacity.duration.300ms class="min-h-[calc(100vh-7rem)] flex items-center">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                <div class="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
+                    <div class="space-y-8">
+                        <div class="space-y-5">
+                            <span class="section-label">Portfolio Overview</span>
+                            <div class="flex flex-wrap gap-3">
+                                <span class="chip"><span class="h-2.5 w-2.5 rounded-full bg-brand-500"></span>Open for entry-level and freelance opportunities</span>
+                                <span class="chip">Based in the Philippines</span>
+                            </div>
+                            <div class="space-y-4 max-w-3xl">
+                                <h1 class="display-font text-5xl font-extrabold leading-tight text-ink sm:text-6xl">Clean, practical portfolio for a growing full stack developer.</h1>
+                                <p class="text-lg leading-8 text-slate-600 sm:text-xl">
+                                    I'm Aquino Kevin, a BSIT student building full stack skills through academic work,
+                                    self-study, and hands-on development. This portfolio is designed to present my projects,
+                                    strengths, and future achievements in a simple and credible way.
+                                </p>
                             </div>
                         </div>
-                        <p class="text-gray-600 mb-6">
-                            A learning management system focused on enhancing education and supporting both students and educators.
+                        <div class="flex flex-wrap gap-4">
+                            <button @click="section = 'projects'" class="primary-btn">View Projects</button>
+                            <button @click="section = 'about'" class="secondary-btn">About Me</button>
+                            <button @click="section = 'contact'" class="secondary-btn">Contact Me</button>
+                        </div>
+                        <div class="grid gap-4 sm:grid-cols-3">
+                            <div class="metric-card rounded-3xl p-5">
+                                <p class="text-sm font-semibold uppercase tracking-[0.16em] text-slate-400">Focus</p>
+                                <p class="mt-3 text-2xl font-bold text-ink">Full Stack</p>
+                                <p class="mt-2 text-sm leading-6 text-slate-500">Frontend polish, backend logic, and practical system thinking.</p>
+                            </div>
+                            <div class="metric-card rounded-3xl p-5">
+                                <p class="text-sm font-semibold uppercase tracking-[0.16em] text-slate-400">Education</p>
+                                <p class="mt-3 text-2xl font-bold text-ink">BSIT</p>
+                                <p class="mt-2 text-sm leading-6 text-slate-500">Universidad de Dagupan, building a strong technical foundation.</p>
+                            </div>
+                            <div class="metric-card rounded-3xl p-5">
+                                <p class="text-sm font-semibold uppercase tracking-[0.16em] text-slate-400">Goal</p>
+                                <p class="mt-3 text-2xl font-bold text-ink">Grow Fast</p>
+                                <p class="mt-2 text-sm leading-6 text-slate-500">Keep shipping work, learning from teams, and adding achievements over time.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-panel rounded-[2rem] p-5 sm:p-7">
+                        <div class="grid gap-6">
+                            <div class="portrait-wrap rounded-[1.6rem] p-4">
+                                <img src="images/photo.png" alt="Portrait of Aquino Kevin" class="h-[420px] w-full rounded-[1.25rem] object-cover object-top">
+                            </div>
+                            <div class="content-card rounded-[1.5rem] p-6">
+                                <div class="flex items-center justify-between gap-4">
+                                    <div>
+                                        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-700">Current Direction</p>
+                                        <h2 class="mt-2 text-2xl font-bold text-ink">Building a stronger developer profile</h2>
+                                    </div>
+                                    <div class="rounded-2xl bg-brand-50 px-4 py-3 text-sm font-bold text-brand-700">2026</div>
+                                </div>
+                                <p class="mt-4 text-base leading-7 text-slate-600">
+                                    The goal of this portfolio is simple: show solid work, highlight growth, and leave space
+                                    for more projects, certifications, and achievements as my experience expands.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section x-show="section === 'about'" x-transition.opacity.duration.300ms class="py-10">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid gap-8 lg:grid-cols-[1fr_0.9fr]">
+                    <div class="content-card rounded-[2rem] p-8 sm:p-10">
+                        <span class="section-label">About Me</span>
+                        <h2 class="mt-5 display-font text-4xl font-bold text-ink">A practical builder who wants work that feels useful.</h2>
+                        <div class="mt-6 space-y-5 text-lg leading-8 text-slate-600">
+                            <p>I'm currently focused on becoming a dependable <span class="font-semibold text-ink">full stack developer</span> with a strong eye for layout, usability, and clean implementation.</p>
+                            <p>What I enjoy most is turning ideas into something organized and usable, whether that means designing a cleaner interface, structuring content better, or improving the flow of a small system.</p>
+                            <p>I'm still growing, but I want this portfolio to feel honest: simple presentation, clear work, and steady improvement over time.</p>
+                        </div>
+                    </div>
+                    <div class="grid gap-6">
+                        <div class="content-card rounded-[2rem] p-7">
+                            <p class="text-sm font-semibold uppercase tracking-[0.18em] text-slate-400">What I value</p>
+                            <div class="mt-5 space-y-4">
+                                <div>
+                                    <h3 class="text-xl font-bold text-ink">Clean structure</h3>
+                                    <p class="mt-2 leading-7 text-slate-600">Interfaces should be readable, balanced, and easy to maintain.</p>
+                                </div>
+                                <div class="soft-divider"></div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-ink">Steady growth</h3>
+                                    <p class="mt-2 leading-7 text-slate-600">I prefer improving project by project instead of chasing flashy designs.</p>
+                                </div>
+                                <div class="soft-divider"></div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-ink">Useful outcomes</h3>
+                                    <p class="mt-2 leading-7 text-slate-600">The best work solves a real need and still feels approachable to users.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="content-card rounded-[2rem] p-7">
+                            <p class="text-sm font-semibold uppercase tracking-[0.18em] text-slate-400">Current positioning</p>
+                            <div class="mt-4 flex flex-wrap gap-3">
+                                <span class="chip">Full Stack Learner</span>
+                                <span class="chip">UI/UX Aware</span>
+                                <span class="chip">Academic Projects</span>
+                                <span class="chip">Career Growth Focused</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section x-show="section === 'skills'" x-transition.opacity.duration.300ms class="py-10">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="content-card rounded-[2rem] p-8 sm:p-10">
+                    <span class="section-label">Skills</span>
+                    <h2 class="mt-5 display-font text-4xl font-bold text-ink">Core tools, strengths, and working style</h2>
+                    <p class="mt-4 max-w-3xl text-lg leading-8 text-slate-600">
+                        These are the areas I want this portfolio to represent well today, while still leaving room for
+                        more frameworks, certifications, and production experience later on.
+                    </p>
+                    <div class="mt-10 grid gap-6 lg:grid-cols-3">
+                        <div class="timeline-card rounded-[1.75rem] p-6">
+                            <h3 class="text-xl font-bold text-ink">Frontend</h3>
+                            <div class="mt-5 flex flex-wrap gap-3">
+                                <span class="chip">HTML</span>
+                                <span class="chip">CSS</span>
+                                <span class="chip">JavaScript</span>
+                                <span class="chip">Responsive Layouts</span>
+                                <span class="chip">UI Polishing</span>
+                            </div>
+                        </div>
+                        <div class="timeline-card rounded-[1.75rem] p-6">
+                            <h3 class="text-xl font-bold text-ink">Backend and Logic</h3>
+                            <div class="mt-5 flex flex-wrap gap-3">
+                                <span class="chip">System Flow</span>
+                                <span class="chip">CRUD Thinking</span>
+                                <span class="chip">Database Basics</span>
+                                <span class="chip">Full Stack Learning</span>
+                            </div>
+                        </div>
+                        <div class="timeline-card rounded-[1.75rem] p-6">
+                            <h3 class="text-xl font-bold text-ink">Professional Strengths</h3>
+                            <div class="mt-5 flex flex-wrap gap-3">
+                                <span class="chip">Problem Solving</span>
+                                <span class="chip">Adaptability</span>
+                                <span class="chip">Continuous Learning</span>
+                                <span class="chip">Team Collaboration</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section x-show="section === 'projects'" x-transition.opacity.duration.300ms class="py-10">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <span class="section-label">Projects</span>
+                <div class="mt-5 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+                    <div>
+                        <h2 class="display-font text-4xl font-bold text-ink">Selected work that shows my growth</h2>
+                        <p class="mt-4 max-w-3xl text-lg leading-8 text-slate-600">
+                            Each project entry can show both the actual system and its supporting documentation so visitors can understand the build and the work behind it.
                         </p>
                     </div>
                 </div>
+                <div class="mt-10 grid gap-6">
+                    <article class="content-card project-card rounded-[2rem] p-8">
+                        <div class="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
+                            <div class="max-w-3xl">
+                                <div class="flex flex-wrap gap-3">
+                                    <span class="chip">Academic Project</span>
+                                    <span class="chip">Full Stack Direction</span>
+                                    <span class="chip">With Full Paper</span>
+                                </div>
+                                <h3 class="mt-5 text-3xl font-bold text-ink">EduTrack: A Learning Management System for Enhanced Education
+</h3>
+                                <p class="mt-4 text-lg leading-8 text-slate-600">
+                                    A school-focused platform concept designed to organize student and educator workflows more clearly.
+                                    This project helped me think more seriously about structure, user flow, and how digital systems should support real tasks. The full Chapters I-V paper is included here so visitors can also view the documentation and research behind the system.
+                                </p>
+                            </div>
+                            <div class="timeline-card rounded-[1.5rem] p-5 lg:max-w-xs">
+                                <p class="text-sm font-semibold uppercase tracking-[0.18em] text-slate-400">What it highlights</p>
+                                <ul class="mt-4 space-y-3 text-slate-600">
+                                    <li>Clear content organization</li>
+                                    <li>Better workflow planning</li>
+                                    <li>Practical UI thinking</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="mt-8 flex flex-wrap gap-3">
+                            <span class="chip">User-Focused Design</span>
+                            <span class="chip">System Thinking</span>
+                            <span class="chip">Interface Planning</span>
+                            <span class="chip">Project Documentation</span>
+                        </div>
+                        <div class="mt-8 flex flex-wrap gap-4">
+                            <button @click="section = 'contact'" class="primary-btn">Ask About This Project</button>
+                            <a href="files/CHAPTERS-I-V-FULL-PAPERS.pdf" target="_blank" class="secondary-btn">Preview Paper</a>
+                            <a href="https://github.com/AquinoKevs" target="_blank" class="secondary-btn">View GitHub Profile</a>
+                        </div>
+                    </article>
+                    <article class="content-card rounded-[2rem] border-dashed p-8">
+                        <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+                            <div>
+                                <h3 class="text-2xl font-bold text-ink">Next project slot</h3>
+                                <p class="mt-3 max-w-2xl leading-7 text-slate-600">
+                                    This area is ready for your next system, capstone module, freelance work, or backend-based project.
+                                </p>
+                            </div>
+                            <span class="chip">Ready to update</span>
+                        </div>
+                    </article>
+                </div>
             </div>
         </section>
 
-        <!-- Education Section -->
-        <section x-show="section === 'education'" x-transition class="min-h-screen py-20 bg-gray-200">
-            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-                <h2 class="text-4xl font-bold text-gray-900 mb-12">Education</h2>
-
-                <div class="space-y-8">
-                    <div class="bg-gray-50 rounded-xl shadow-sm border border-gray-200 p-8">
-                        <div class="flex items-start justify-between">
-                            <div>
-                                <h3 class="text-2xl font-bold text-gray-900 mb-2">Bachelor of Science in Information Technology</h3>
-                                <p class="text-primary-500 font-medium mb-2">Universidad de Dagupan</p>
-                                <p class="text-gray-500">2022 – 2026</p>
+        <section x-show="section === 'education'" x-transition.opacity.duration.300ms class="py-10">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="content-card rounded-[2rem] p-8 sm:p-10">
+                    <span class="section-label">Education</span>
+                    <h2 class="mt-5 display-font text-4xl font-bold text-ink">Educational Journey</h2>
+                    <div class="mt-10 grid gap-6">
+                        <div class="timeline-card rounded-[1.75rem] p-7 transition hover:-translate-y-1">
+                            <div class="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
+                                <div class="max-w-2xl">
+                                    <h3 class="text-2xl font-bold text-ink">Bachelor of Science in Information Technology</h3>
+                                    <p class="mt-2 text-lg font-semibold text-brand-700">Colegio de San Juan de Letran - Manaoag</p>
+                                    <p class="mt-2 text-slate-500">2022 - 2024</p>
+                                    <p class="mt-5 leading-8 text-slate-600">
+                                        Started my BS Information Technology journey at Colegio de San Juan de Letran - Manaoag,
+                                        where I developed my foundation in programming, computer systems, and database concepts.
+                                    </p>
+                                </div>
+                                <div class="rounded-[1.25rem] bg-brand-50 px-5 py-4 text-sm font-bold uppercase tracking-[0.18em] text-brand-700">
+                                    BSIT
+                                </div>
                             </div>
-                            <div class="text-4xl">🎓</div>
+                        </div>
+
+                        <div class="timeline-card rounded-[1.75rem] p-7 transition hover:-translate-y-1">
+                            <div class="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
+                                <div class="max-w-2xl">
+                                    <h3 class="text-2xl font-bold text-ink">Bachelor of Science in Information Technology</h3>
+                                    <p class="mt-2 text-lg font-semibold text-brand-700">Universidad de Dagupan</p>
+                                    <p class="mt-2 text-slate-500">2024 - 2026</p>
+                                    <p class="mt-5 leading-8 text-slate-600">
+                                        Continued my BS Information Technology studies at Universidad de Dagupan, where I further
+                                        enhanced my skills in software development, system design, and real-world IT project implementation.
+                                    </p>
+                                </div>
+                                <div class="rounded-[1.25rem] bg-brand-50 px-5 py-4 text-sm font-bold uppercase tracking-[0.18em] text-brand-700">
+                                    BSIT
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Contact Section -->
-        <section x-show="section === 'contact'" x-transition class="min-h-screen flex items-center bg-gray-200 py-12">
-            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-                <h2 class="text-4xl font-bold text-gray-900 mb-8">Contact Me</h2>
-                <p class="text-xl text-gray-600 mb-12">
-                    I'm always open to discussing new projects, creative ideas, or opportunities to be part of your
-                    visions.
+        <section x-show="section === 'contact'" x-transition.opacity.duration.300ms class="py-10">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <span class="section-label">Contact</span>
+                <h2 class="mt-5 display-font text-4xl font-bold text-ink">Let's connect for opportunities and collaboration</h2>
+                <p class="mt-4 max-w-3xl text-lg leading-8 text-slate-600">
+                    If you're looking for someone eager to learn, contribute, and keep improving as a developer, feel free to reach out.
                 </p>
-
-                <div class="grid md:grid-cols-2 gap-6">
-                    <a href="tel:09514964991"
-                        class="bg-gray-100 rounded-xl shadow-sm border border-gray-300 p-8 hover:border-primary-500 transition-colors">
-                        <div class="flex items-center space-x-4">
-                            <div class="bg-primary-50 text-primary-500 p-4 rounded-lg">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z">
-                                    </path>
-                                </svg>
-                            </div>
-                            <div>
-                                <h3 class="font-semibold text-gray-900">Mobile</h3>
-                                <p class="text-gray-600">09514964991</p>
-                            </div>
-                        </div>
+                <div class="mt-10 grid gap-6 md:grid-cols-2">
+                    <a href="tel:09514964991" class="contact-card rounded-[2rem] p-7 transition hover:-translate-y-1">
+                        <p class="text-sm font-semibold uppercase tracking-[0.18em] text-slate-400">Mobile</p>
+                        <h3 class="mt-3 text-2xl font-bold text-ink">09514964991</h3>
+                        <p class="mt-2 leading-7 text-slate-600">Available for calls or direct contact.</p>
                     </a>
-
-                    <a href="mailto:aquinokevin688@gmail.com"
-                        class="bg-gray-100 rounded-xl shadow-sm border border-gray-300 p-8 hover:border-primary-500 transition-colors">
-                        <div class="flex items-center space-x-4">
-                            <div class="bg-primary-50 text-primary-500 p-4 rounded-lg">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
-                                    </path>
-                                </svg>
-                            </div>
-                            <div>
-                                <h3 class="font-semibold text-gray-900">Email</h3>
-                                <p class="text-gray-600 text-sm">aquinokevin688@gmail.com</p>
-                            </div>
-                        </div>
+                    <a href="mailto:aquinokevin688@gmail.com" class="contact-card rounded-[2rem] p-7 transition hover:-translate-y-1">
+                        <p class="text-sm font-semibold uppercase tracking-[0.18em] text-slate-400">Email</p>
+                        <h3 class="mt-3 text-2xl font-bold text-ink break-all">aquinokevin688@gmail.com</h3>
+                        <p class="mt-2 leading-7 text-slate-600">Best for professional inquiries and collaboration.</p>
                     </a>
-
-                    <a href="https://github.com/AquinoKevs" target="_blank"
-                        class="bg-gray-100 rounded-xl shadow-sm border border-gray-300 p-8 hover:border-primary-500 transition-colors">
-                        <div class="flex items-center space-x-4">
-                            <div class="bg-primary-50 text-primary-500 p-4 rounded-lg">
-                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                                    <path
-                                        d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                                </svg>
-                            </div>
-                            <div>
-                                <h3 class="font-semibold text-gray-900">GitHub</h3>
-                                <p class="text-gray-600">AquinoKevs</p>
-                            </div>
-                        </div>
+                    <a href="https://github.com/AquinoKevs" target="_blank" class="contact-card rounded-[2rem] p-7 transition hover:-translate-y-1">
+                        <p class="text-sm font-semibold uppercase tracking-[0.18em] text-slate-400">GitHub</p>
+                        <h3 class="mt-3 text-2xl font-bold text-ink">AquinoKevs</h3>
+                        <p class="mt-2 leading-7 text-slate-600">You can use this area to show repositories and future deployed work.</p>
+                    </a>
+                    <a href="https://www.facebook.com/share/1bC5Xzxxkk/" target="_blank" class="contact-card rounded-[2rem] p-7 transition hover:-translate-y-1">
+                        <p class="text-sm font-semibold uppercase tracking-[0.18em] text-slate-400">Facebook</p>
+                        <h3 class="mt-3 text-2xl font-bold text-ink">Connect on Facebook</h3>
+                        <p class="mt-2 leading-7 text-slate-600">You can also reach me or view my profile updates through Facebook.</p>
                     </a>
                 </div>
             </div>
         </section>
-                </div>
-            </section>
-
-
+    </main>
 </body>
 
 </html>
